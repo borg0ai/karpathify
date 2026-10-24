@@ -1,10 +1,10 @@
-# Karpathy-Inspired Claude Code Guidelines
+# Karpathify: Karpathy-Inspired Agent Skills
 
-> Check out my new project [Multica](https://github.com/multica-ai/multica) — an open-source platform for running and managing coding agents with reusable skills.
->
-> Follow me on X: [https://x.com/jiayuan_jy](https://x.com/jiayuan_jy)
+A collection of installable Agent Skills and project guidelines derived from [Andrej Karpathy's public work](https://x.com/karpathy). Includes coding behavior guidelines plus focused skills for research, learning, and agent workflows.
 
-A single `CLAUDE.md` file to improve Claude Code behavior, derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding pitfalls.
+**Karpathify** is a coined blend of **Karpathy** and **-ify**: turning ideas into reusable, installable skills. This independent project is not affiliated with or endorsed by Andrej Karpathy.
+
+This rebuild uses `/specify` for spec-first evolution: define and review skill-scope changes through RFCs before implementation. `$skillify` handles the separate Agent Skills packaging and validation workflow.
 
 English | [简体中文](./README.zh.md)
 
@@ -20,14 +20,14 @@ From Andrej's post:
 
 ## The Solution
 
-Four principles in one file that directly address these issues:
+The original coding guidelines address these issues through four principles:
 
 | Principle | Addresses |
 |-----------|-----------|
 | **Think Before Coding** | Wrong assumptions, hidden confusion, missing tradeoffs |
 | **Simplicity First** | Overcomplication, bloated abstractions |
 | **Surgical Changes** | Orthogonal edits, touching code you shouldn't |
-| **Goal-Driven Execution** | Leverage through tests-first, verifiable success criteria |
+| **Goal-Driven Execution** | Verifiable success criteria and checks suited to the task |
 
 ## The Four Principles in Detail
 
@@ -52,7 +52,7 @@ Combat the tendency toward overengineering:
 - No abstractions for single-use code
 - No "flexibility" or "configurability" that wasn't requested
 - No error handling for impossible scenarios
-- If 200 lines could be 50, rewrite it
+- Prefer the smallest clear implementation that meets actual requirements
 
 **The test:** Would a senior engineer say this is overcomplicated? If yes, simplify.
 
@@ -82,9 +82,9 @@ Transform imperative tasks into verifiable goals:
 
 | Instead of... | Transform to... |
 |--------------|-----------------|
-| "Add validation" | "Write tests for invalid inputs, then make them pass" |
-| "Fix the bug" | "Write a test that reproduces it, then make it pass" |
-| "Refactor X" | "Ensure tests pass before and after" |
+| "Add validation" | "Check representative valid and invalid inputs" |
+| "Fix the bug" | "Verify the reported failure no longer occurs" |
+| "Refactor X" | "Check behavior before and after with available project checks" |
 
 For multi-step tasks, state a brief plan:
 
@@ -102,27 +102,38 @@ Strong success criteria let the LLM loop independently. Weak criteria ("make it 
 
 From within Claude Code, first add the marketplace:
 ```
-/plugin marketplace add forrestchang/andrej-karpathy-skills
+/plugin marketplace add borg0ai/karpathify
 ```
 
 Then install the plugin:
 ```
-/plugin install andrej-karpathy-skills@karpathy-skills
+/plugin install karpathify@karpathify
 ```
 
-This installs the guidelines as a Claude Code plugin, making the skill available across all your projects.
+This installs the full skill collection as a Claude Code plugin.
+
+**Agent Skills CLI**
+
+Discover or install skills from this repository with:
+
+```bash
+npx skills add borg0ai/karpathify --list
+npx skills add borg0ai/karpathify --skill methodology --agent codex --copy --yes
+```
+
+The repository includes 15 adapted skills plus the original `guidelines` skill. Repository-level files are MIT licensed under [LICENSE](LICENSE). Each skill directory carries its own MIT license; existing copyright notices remain with the adapted material. This independent collection is not affiliated with or endorsed by Andrej Karpathy; `guidelines` remains a separate concise coding guide.
 
 **Option B: CLAUDE.md (per-project)**
 
 New project:
 ```bash
-curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md
+curl -o CLAUDE.md https://raw.githubusercontent.com/borg0ai/karpathify/main/CLAUDE.md
 ```
 
 Existing project (append):
 ```bash
 echo "" >> CLAUDE.md
-curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md
+curl https://raw.githubusercontent.com/borg0ai/karpathify/main/CLAUDE.md >> CLAUDE.md
 ```
 
 ## Using with Cursor
@@ -160,6 +171,27 @@ For project-specific rules, add sections like:
 - Follow the existing error handling patterns in `src/utils/errors.ts`
 ```
 
+## Included Skills
+
+| Skill | Use |
+|---|---|
+| `methodology` | Route task to focused Karpathy methods |
+| `agentic-engineering` | Work in small, verifiable coding increments |
+| `autoresearch` | Run iterative research and experiment loops |
+| `education-first` | Turn complex topics into teachable projects |
+| `idea-files` | Capture ideas as implementation-ready briefs |
+| `llm-simulator` | Stress-test decisions with opposing viewpoints |
+| `llm-wiki` | Build and maintain an LLM-assisted knowledge base |
+| `meta-reflection` | Review AI's effect on skills and work habits |
+| `minimalism` | Reduce unnecessary code and dependencies |
+| `output-evolution` | Choose structured, rendered formats for outputs |
+| `practice-environments` | Build safe agent practice and evaluation loops |
+| `supply-chain-hygiene` | Review dependency and package risks |
+| `system-prompt-learning` | Encode proven strategies in system prompts |
+| `understanding-first` | Verify and understand agent-produced work |
+| `vibe-to-agentic` | Harden a prototype through focused iterations |
+| `guidelines` | Apply concise coding behavior guidelines |
+
 ## Tradeoff Note
 
 These guidelines bias toward **caution over speed**. For trivial tasks (simple typo fixes, obvious one-liners), use judgment — not every change needs the full rigor.
@@ -168,4 +200,4 @@ The goal is reducing costly mistakes on non-trivial work, not slowing down simpl
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE); each skill's own `LICENSE` file governs that skill's included material.

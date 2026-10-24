@@ -1,21 +1,21 @@
 {
-  "name": "karpathy-skills",
-  "id": "karpathy-skills",
+  "name": "karpathify",
+  "id": "karpathify",
   "owner": {
-    "name": "forrestchang"
+    "name": "Albert Li"
   },
   "metadata": {
-    "description": "Behavioral guidelines to reduce common LLM coding mistakes, derived from Andrej Karpathy's observations",
+    "description": "Karpathy-inspired Agent Skills for coding, research, learning, and agent workflows",
     "version": "1.0.0"
   },
   "plugins": [
     {
-      "name": "andrej-karpathy-skills",
+      "name": "karpathify",
       "source": "./",
       "description": "Behavioral guidelines to reduce common LLM coding mistakes: Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution",
       "version": "1.0.0",
       "author": {
-        "name": "forrestchang"
+        "name": "Albert Li"
       },
       "keywords": [
         "guidelines",

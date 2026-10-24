@@ -1,11 +1,33 @@
 {
-  "name": "andrej-karpathy-skills",
-  "description": "Behavioral guidelines to reduce common LLM coding mistakes, derived from Andrej Karpathy's observations on LLM coding pitfalls",
+  "name": "karpathify",
+  "description": "Karpathy-inspired Agent Skills for coding, research, learning, and agent workflows",
   "version": "1.0.0",
   "author": {
-    "name": "forrestchang"
+    "name": "Albert Li"
   },
   "license": "MIT",
-  "keywords": ["guidelines", "best-practices", "coding", "karpathy"],
-  "skills": ["./skills/karpathy-guidelines"]
+  "keywords": [
+    "guidelines",
+    "best-practices",
+    "coding",
+    "karpathy"
+  ],
+  "skills": [
+    "./skills/karpathify/agentic-engineering",
+    "./skills/karpathify/autoresearch",
+    "./skills/karpathify/education-first",
+    "./skills/karpathify/guidelines",
+    "./skills/karpathify/idea-files",
+    "./skills/karpathify/llm-simulator",
+    "./skills/karpathify/llm-wiki",
+    "./skills/karpathify/meta-reflection",
+    "./skills/karpathify/methodology",
+    "./skills/karpathify/minimalism",
+    "./skills/karpathify/output-evolution",
+    "./skills/karpathify/practice-environments",
+    "./skills/karpathify/supply-chain-hygiene",
+    "./skills/karpathify/system-prompt-learning",
+    "./skills/karpathify/understanding-first",
+    "./skills/karpathify/vibe-to-agentic"
+  ]
 }

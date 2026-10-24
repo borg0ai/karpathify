@@ -1,10 +1,10 @@
-# 受 Karpathy 启发的 Claude Code 指南
+# Karpathify：受 Karpathy 启发的 Agent Skills
 
-> 查看我的新项目 [Multica](https://github.com/multica-ai/multica) —— 一个用于运行和管理编码智能体的开源平台，支持可复用的技能。
->
-> 在 X 上关注我：[https://x.com/jiayuan_jy](https://x.com/jiayuan_jy)
+一组可安装的 Agent Skills 和项目指南，整理自 [Andrej Karpathy 的公开内容](https://x.com/karpathy)，覆盖编码行为、研究、学习和 Agent 工作流。
 
-一个单一的 `CLAUDE.md` 文件，用于改善 Claude Code 的行为，源自 [Andrej Karpathy 的观察](https://x.com/karpathy/status/2015883857489522876) 关于 LLM 编码陷阱的总结。
+**Karpathify** 是 **Karpathy** 与后缀 **-ify** 的组合，表达“把方法整理成可复用、可安装的技能”。这是独立项目，与 Andrej Karpathy 无隶属关系，也未获其背书。
+
+本次重建采用 `/specify` 进行规格优先迭代：先通过 RFC 定义并审查技能范围，再实施变更。`$skillify` 单独负责 Agent Skills 封装与校验。
 
 [English](./README.md) | 简体中文
 
@@ -20,14 +20,14 @@
 
 ## 解决方案
 
-四个原则，集中在一个文件中，直接解决这些问题：
+原有编码指南通过四条原则处理这些问题：
 
 | 原则 | 解决什么问题 |
 |-----------|-----------|
 | **编码前思考** | 错误假设、隐藏困惑、缺少权衡 |
 | **简洁优先** | 过度复杂、臃肿抽象 |
 | **精准修改** | 无关编辑、触碰不应碰的代码 |
-| **目标驱动执行** | 通过测试优先、可验证的成功标准 |
+| **目标驱动执行** | 可验证的成功标准，以及适合任务的检查方式 |
 
 ## 四个原则详解
 
@@ -52,7 +52,7 @@ LLM 经常默默选择一种解释然后执行。这个原则强制明确推理�
 - 不要为一次性代码创建抽象
 - 不要添加未要求的"灵活性"或"可配置性"
 - 不要为不可能发生的场景做错误处理
-- 如果 200 行代码可以写成 50 行，重写它
+- 优先选择满足实际需求的最小清晰实现
 
 **检验标准：** 资深工程师会觉得这过于复杂吗？如果是，简化。
 
@@ -82,9 +82,9 @@ LLM 经常默默选择一种解释然后执行。这个原则强制明确推理�
 
 | 不要这样做... | 转化为... |
 |--------------|-----------------|
-| "添加验证" | "为无效输入编写测试，然后让它们通过" |
-| "修复 bug" | "编写重现 bug 的测试，然后让它通过" |
-| "重构 X" | "确保重构前后测试都能通过" |
+| "添加验证" | "检查典型的有效和无效输入" |
+| "修复 bug" | "确认报告中的故障不再出现" |
+| "重构 X" | "用项目现有检查对比重构前后的行为" |
 
 对于多步骤任务，说明一个简短的计划：
 
@@ -102,27 +102,38 @@ LLM 经常默默选择一种解释然后执行。这个原则强制明确推理�
 
 在 Claude Code 中，首先添加插件市场：
 ```
-/plugin marketplace add forrestchang/andrej-karpathy-skills
+/plugin marketplace add borg0ai/karpathify
 ```
 
 然后安装插件：
 ```
-/plugin install andrej-karpathy-skills@karpathy-skills
+/plugin install karpathify@karpathify
 ```
 
-这会将指南安装为 Claude Code 插件，使其在你所有项目中可用。
+这会将完整技能集合安装为 Claude Code 插件。
+
+**Agent Skills CLI**
+
+使用以下命令发现或安装本仓库技能：
+
+```bash
+npx skills add borg0ai/karpathify --list
+npx skills add borg0ai/karpathify --skill methodology --agent codex --copy --yes
+```
+
+仓库包含 15 个整合技能，以及原有的 `guidelines`。仓库级文件采用 [MIT 许可](LICENSE)。每个技能目录均附有自己的 MIT 许可证；整合材料原有的版权声明继续保留。本项目为独立整理，与 Andrej Karpathy 无隶属或背书关系；`guidelines` 继续作为独立的精简编码指南。
 
 **选项 B：CLAUDE.md（按项目）**
 
 新项目：
 ```bash
-curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md
+curl -o CLAUDE.md https://raw.githubusercontent.com/borg0ai/karpathify/main/CLAUDE.md
 ```
 
 已有项目（追加）：
 ```bash
 echo "" >> CLAUDE.md
-curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md
+curl https://raw.githubusercontent.com/borg0ai/karpathify/main/CLAUDE.md >> CLAUDE.md
 ```
 
 ## 在 Cursor 中使用
@@ -160,6 +171,27 @@ curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/
 - 遵循 `src/utils/errors.ts` 中现有的错误处理模式
 ```
 
+## 技能目录
+
+| 技能 | 用途 |
+|---|---|
+| `methodology` | 将任务路由到合适的方法 |
+| `agentic-engineering` | 用小步、可验证的增量完成编码 |
+| `autoresearch` | 运行迭代式研究和实验循环 |
+| `education-first` | 把复杂主题转成可教学项目 |
+| `idea-files` | 把想法整理成可执行简报 |
+| `llm-simulator` | 用相反观点检验重要决策 |
+| `llm-wiki` | 构建和维护 LLM 辅助知识库 |
+| `meta-reflection` | 复盘 AI 对技能和工作习惯的影响 |
+| `minimalism` | 减少多余代码和依赖 |
+| `output-evolution` | 为输出选择结构化、可渲染格式 |
+| `practice-environments` | 构建安全的 Agent 练习和评估循环 |
+| `supply-chain-hygiene` | 审查依赖和软件包风险 |
+| `system-prompt-learning` | 将有效策略写入系统提示 |
+| `understanding-first` | 验证并理解 Agent 产出 |
+| `vibe-to-agentic` | 逐步把原型打磨成可靠实现 |
+| `guidelines` | 应用精简的编码行为指南 |
+
 ## 权衡说明
 
 这些指南倾向于**谨慎而非速度**。对于琐碎的任务（简单的拼写错误修复、显而易见的一行修改），请自行判断 —— 并非每个改动都需要完整的严谨流程。
@@ -168,4 +200,4 @@ curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/
 
 ## 许可
 
-MIT
+MIT，详见 [LICENSE](LICENSE)。每个技能目录中的 `LICENSE` 适用于该技能所含材料。

@@ -1,7 +1,10 @@
 ---
-name: karpathy-guidelines
-description: Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria.
+name: guidelines
+description: Behavioral guidelines to reduce common LLM coding mistakes. Use when the user asks for these principles, a focused code review, or project-specific agent guidelines; do not impose this workflow on routine coding tasks unless it fits the request.
 license: MIT
+metadata:
+  author: Albert Li
+  source: https://github.com/borg0ai/karpathify
 ---
 
 # Karpathy Guidelines
@@ -18,7 +21,7 @@ Before implementing:
 - State your assumptions explicitly. If uncertain, ask.
 - If multiple interpretations exist, present them - don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+- If ambiguity materially changes the outcome, ask; otherwise state a reasonable assumption and proceed.
 
 ## 2. Simplicity First
 
@@ -27,8 +30,8 @@ Before implementing:
 - No features beyond what was asked.
 - No abstractions for single-use code.
 - No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+- Handle realistic failure cases without speculative branches.
+- Prefer the smallest clear implementation that meets actual requirements.
 
 Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
@@ -52,10 +55,10 @@ The test: Every changed line should trace directly to the user's request.
 
 **Define success criteria. Loop until verified.**
 
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
+Transform tasks into verifiable goals. Use tests when requested, available, and proportionate; otherwise choose a relevant check that fits the user's constraints:
+- "Add validation" → "Check representative valid and invalid inputs"
+- "Fix the bug" → "Verify the reported failure no longer occurs"
+- "Refactor X" → "Check behavior before and after with available project checks"
 
 For multi-step tasks, state a brief plan:
 ```

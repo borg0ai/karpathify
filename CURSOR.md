@@ -6,7 +6,7 @@ This project includes a **Cursor project rule** so the Karpathy-inspired behavio
 
 1. Open the folder in Cursor.
 2. The rule [`.cursor/rules/karpathy-guidelines.mdc`](.cursor/rules/karpathy-guidelines.mdc) is committed with `alwaysApply: true`, so you do not need extra installation steps.
-3. In Cursor, you can confirm it under **Settings → Rules** (or the project rules UI), where `karpathy-guidelines` should appear.
+3. The committed rule file is `.cursor/rules/karpathy-guidelines.mdc`; Cursor loads project rules from that directory. The rule is named `karpathy-guidelines`, not `guidelines`.
 
 ## Use the same guidelines in another project
 
@@ -16,7 +16,7 @@ This project includes a **Cursor project rule** so the Karpathy-inspired behavio
 
 ## Optional: personal Agent Skills
 
-If you want the same content as a reusable skill under `~/.cursor/skills`, use [`skills/karpathy-guidelines/SKILL.md`](skills/karpathy-guidelines/SKILL.md). You can copy or symlink it into your personal skills directory; use whatever layout you use for other skills.
+The repository contains multiple reusable skills under [`skills/`](skills/). Start with `methodology` for routing, or install a focused skill such as `agentic-engineering` or `llm-wiki`. The always-applied Cursor rule remains the concise `guidelines` baseline.
 
 ## Claude Code vs Cursor
 
@@ -25,4 +25,4 @@ If you want the same content as a reusable skill under `~/.cursor/skills`, use [
 
 ## For contributors
 
-When you change the four principles, keep **[`CLAUDE.md`](CLAUDE.md)** and **[`.cursor/rules/karpathy-guidelines.mdc`](.cursor/rules/karpathy-guidelines.mdc)** in sync. If the published skill/plugin text should match, update **[`skills/karpathy-guidelines/SKILL.md`](skills/karpathy-guidelines/SKILL.md)** as well.
+When you change the four principles, keep **[`CLAUDE.md`](CLAUDE.md)** and **[`.cursor/rules/karpathy-guidelines.mdc`](.cursor/rules/karpathy-guidelines.mdc)** in sync. If the published skill/plugin text should match, update **[`skills/karpathify/guidelines/SKILL.md`](skills/karpathify/guidelines/SKILL.md)** as well.
