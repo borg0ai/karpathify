@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "skillId": "karpathify",
+  "channel": "development",
+  "version": "0.1.0-dev.0",
+  "source": {
+    "repository": "https://github.com/borg0ai/karpathify"
+  },
+  "updateManifestUrl": "https://borg0ai.github.io/karpathify/skill-updates/karpathify/stable.json"
+}

@@ -1,7 +1,7 @@
 {
   "name": "karpathify",
   "description": "Karpathy-inspired Agent Skills for coding, research, learning, and agent workflows",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Albert Li"
   },
@@ -13,21 +13,22 @@
     "karpathy"
   ],
   "skills": [
-    "./skills/karpathify/agentic-engineering",
-    "./skills/karpathify/autoresearch",
-    "./skills/karpathify/education-first",
-    "./skills/karpathify/guidelines",
-    "./skills/karpathify/idea-files",
-    "./skills/karpathify/llm-simulator",
-    "./skills/karpathify/llm-wiki",
-    "./skills/karpathify/meta-reflection",
-    "./skills/karpathify/methodology",
-    "./skills/karpathify/minimalism",
-    "./skills/karpathify/output-evolution",
-    "./skills/karpathify/practice-environments",
-    "./skills/karpathify/supply-chain-hygiene",
-    "./skills/karpathify/system-prompt-learning",
-    "./skills/karpathify/understanding-first",
-    "./skills/karpathify/vibe-to-agentic"
+    "./skills/agentic-engineering",
+    "./skills/autoresearch",
+    "./skills/education-first",
+    "./skills/guidelines",
+    "./skills/idea-files",
+    "./skills/llm-simulator",
+    "./skills/llm-wiki",
+    "./skills/meta-reflection",
+    "./skills/methodology",
+    "./skills/minimalism",
+    "./skills/output-evolution",
+    "./skills/practice-environments",
+    "./skills/supply-chain-hygiene",
+    "./skills/system-prompt-learning",
+    "./skills/understanding-first",
+    "./skills/vibe-to-agentic",
+    "./skills/karpathify"
   ]
 }

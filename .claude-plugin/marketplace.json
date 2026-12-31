@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Karpathy-inspired Agent Skills for coding, research, learning, and agent workflows",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "karpathify",
       "source": "./",
       "description": "Behavioral guidelines to reduce common LLM coding mistakes: Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Albert Li"
       },

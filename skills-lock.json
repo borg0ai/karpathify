@@ -1,0 +1,11 @@
+{
+  "skills": {
+    "karpathify": {
+      "computedHash": "22eb77e10651a335b9c2306cd60ca7d381ce8ae1954de76dfc5bd6a89c3d8d43",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}
